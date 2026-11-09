@@ -12,6 +12,7 @@ def make_pptx_bytes(texts=("Intro to Python", "Variables and Types")) -> bytes:
     from pptx import Presentation
     from pptx.util import Inches
 
+    # Builds and save pptx slide and return raw bytes
     prs = Presentation()
     blank = prs.slide_layouts[6]
     for text in texts:

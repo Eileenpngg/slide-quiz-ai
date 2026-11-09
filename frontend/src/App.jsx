@@ -92,11 +92,20 @@ export default function App() {
     if (from === 'quiz') setStep(2)
   }
 
+  function handleModeChange(newMode) {
+    setMode(newMode)
+    if (newMode === 'teacher' && step === 4) {
+      setStep(3)
+    } else if (newMode === 'student' && step === 3 && results) {
+      setStep(4)
+    }
+  }
+
   // ── Render ───────────────────────────────────────────────────────────────
 
   return (
     <>
-      <Header mode={mode} onModeChange={setMode} />
+      <Header mode={mode} onModeChange={handleModeChange} />
 
       <main className="main">
         <StepBar step={step} mode={mode} />

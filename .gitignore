@@ -13,6 +13,7 @@ build/
 *.egg
 .pytest_cache/
 .coverage
+.DS_Store
 
 # Virtual environments
 venv/
